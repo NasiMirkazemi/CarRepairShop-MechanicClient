@@ -1,0 +1,81 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /remote/api
+core:
+  auth:
+    login:
+      url: http://localhost:8081/api/v1/auth/login
+    logout:
+      url: http://localhost:8081/api/v1/auth/logout
+    register:
+      url: http://localhost:8081/api/v1/auth/register/mechanic
+    refreshToken:
+      url: http://localhost:8081/api/v1/auth/refreshToken
+  add-Work-log:
+    url: http://localhost:8081/api/workLog/add
+  start-Work-log:
+    url: http://localhost:8081/api/workLog/start
+  pause-work-log:
+    url: http://localhost:8081/api/workLog/pause
+  resume-work-log:
+    url: http://localhost:8081/api/workLog/resume
+  complete-work-log:
+    url: http://localhost:8081/api/workLog/complete
+  cancel-work-log:
+    url: http://localhost:8081/api/workLog/cancel
+  add-to-used-item:
+    url: http://localhost:8081/api/workLog/addItem
+  add-to-performed-services:
+    url: http://localhost:8081/api/workLog/addService
+  calculate-total-hour:
+    url: http://localhost:8081/api/workLog/getTotalHours
+  List-work-log-by-mechanicId:
+    url: http://localhost:8081/api/workLog/getByMechanicId
+  get-work-log-by-id:
+    url: http://localhost:8081/api/workLog/get
+  list-work-logs-by-dateRang:
+    url: http://localhost.8081/aoi/workLog/getByDateRange
+
+
+spring:
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+  datasource:
+    url: jdbc:postgresql://localhost:5433/mechanicdb
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    show-sql: true
+    hibernate:
+      dialect: org.hibernate.dialect.PostgreSQLDialect
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: ture
+  spring:
+    kafka:
+      bootstrap-servers: localhost:9092  # or 'kafka:9092' if using Docker network
+      consumer:
+        group-id: mechanic-group
+        auto-offset-reset: earliest
+        key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+        properties:
+          spring.json.trusted.packages: "*"
+      producer:
+        key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      topic:
+        assignment-new: new-assignment
+logging:
+  level:
+    org.springframework.messaging.simp: DEBUG
+    root: INFO
+    org.springframework.messaging: DEBUG
+    org.springframework.web.socket: DEBUG
+jwt:
+  secret: carCar-autoAuto-$%&?-key-123456789
